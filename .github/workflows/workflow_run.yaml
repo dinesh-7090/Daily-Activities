@@ -1,0 +1,15 @@
+name: Test Application
+
+on:
+  workflow_run:
+    workflows: ["General Workflow"]
+    types:
+      - completed
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run tests
+        run: echo "Application testing workflow_runcompleted"
